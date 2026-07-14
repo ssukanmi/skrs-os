@@ -1,0 +1,13 @@
+# cargo build --target x86_64-skrs_os.json
+[build]
+target = "x86_64-skrs_os.json"
+
+[target.'cfg(target_os = "none")']
+runner = "bootimage runner"
+
+# cargo build -Z build-std=core -Z build-std-features=compiler-builtins-mem -Z unstable-options
+[unstable]
+build-std = ["core", "compiler_builtins"]
+build-std-features = ["compiler-builtins-mem"]
+json-target-spec = true
+unstable-options = true

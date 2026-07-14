@@ -1,0 +1,17 @@
+[package]
+name = "skrs-os"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bootloader = "0.9"
+
+[profile.release]
+panic = "abort"
+
+[profile.dev]
+panic = "abort"
+
+[package.metadata.bootimage]
+build-command = ["build", "--release"]
+run-command = ["qemu-system-x86_64", "-drive", "format=raw,file=target/x86_64-skrs_os/release/bootimage-skrs-os.bin"]
