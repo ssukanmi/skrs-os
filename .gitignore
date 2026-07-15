@@ -13,6 +13,7 @@
 # Editor directories and files
 .vscode/
 .idea/
+.zed/
 *.swp
 *.swo
 

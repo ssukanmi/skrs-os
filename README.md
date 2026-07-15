@@ -5,7 +5,9 @@ A hobby x86_64 operating system written in Rust, built from scratch. This is a w
 ## Current state
 
 - Bare-metal kernel entry (`#![no_std]`, `#![no_main]`)
-- Prints "Hello World!" to the VGA text buffer at `0xb8000`
+- VGA text-mode driver (`src/vga/`) with a `Writer` backed by the memory-mapped
+  buffer at `0xb8000`, supporting colors, newlines, scrolling, and backspace
+- `print!`/`println!` macros for formatted output, also used by the panic handler
 
 ## Prerequisites
 

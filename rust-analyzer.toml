@@ -1,0 +1,3 @@
+[cargo]
+target = "x86_64-unknown-none"
+extraArgs = ["-Zjson-target-spec"]
